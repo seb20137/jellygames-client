@@ -254,13 +254,15 @@ fun DetailScreen(model: AppModel, gameId: String) {
                 start = androidx.compose.ui.geometry.Offset(0f, Float.POSITIVE_INFINITY),
                 end = androidx.compose.ui.geometry.Offset(Float.POSITIVE_INFINITY, 0f))))
         }
-        Column(Modifier.align(Alignment.BottomStart).padding(40.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        // top: below the tab bar; the description gives way first so the buttons always fit
+        Column(Modifier.align(Alignment.BottomStart).padding(start = 40.dp, end = 40.dp, bottom = 40.dp, top = 100.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp)) {
             val logo = model.client.artUrl(g, "logo")
             if (logo != null && !logoFailed) Artwork(logo, Modifier.heightIn(max = 130.dp).widthIn(max = 350.dp), ContentScale.Fit, 1400, 520,
                 Alignment.BottomStart) { logoFailed = true }
             else T(g.name, Type.page.copy(fontSize = 35.sp), maxLines = 2)
             T(g.infoLine, Type.headline.copy(fontWeight = FontWeight.Medium), color = Secondary, maxLines = 2, modifier = Modifier.widthIn(max = 640.dp))
-            g.description?.takeIf { it.isNotEmpty() }?.let { T(it, Type.body, Modifier.widthIn(max = 550.dp), Color.White.copy(alpha = 0.9f), 5) }
+            g.description?.takeIf { it.isNotEmpty() }?.let { T(it, Type.body, Modifier.widthIn(max = 550.dp).weight(1f, fill = false), Color.White.copy(alpha = 0.9f), 5) }
             g.origin?.let { T(it, Type.callout, color = Color.White.copy(alpha = 0.55f)) }
             Row(horizontalArrangement = Arrangement.spacedBy(15.dp), modifier = Modifier.padding(top = 4.dp)) {
                 val i = g.install

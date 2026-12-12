@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <!-- chaîne et « Continuer » de l'écran d'accueil Android TV -->
+    <uses-permission android:name="com.android.providers.tv.permission.WRITE_EPG_DATA" />
+</manifest>

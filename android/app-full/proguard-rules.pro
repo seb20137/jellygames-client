@@ -1,0 +1,4 @@
+-keep class org.jellygames.core.api.** { *; }
+-keep class org.jellygames.core.stream.SessionControl$* { *; }
+-keep class org.jellygames.core.domain.DiscoveredServer { *; }
+-dontwarn org.slf4j.**

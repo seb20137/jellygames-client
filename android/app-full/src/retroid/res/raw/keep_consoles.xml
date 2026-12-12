@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- photos des consoles lues par leur nom (getIdentifier) : à garder -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@drawable/console_*,@drawable/logo_*" />

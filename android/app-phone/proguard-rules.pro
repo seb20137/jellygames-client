@@ -1,0 +1,7 @@
+-keep class org.jellygames.core.api.** { *; }
+-keep class org.jellygames.core.stream.SessionControl$* { *; }
+-keep class org.jellygames.core.domain.DiscoveredServer { *; }
+-keep class org.jellygames.phone.store.** { *; }
+-keep class org.jellygames.phone.touch.TouchLayout { *; }
+-keep class org.jellygames.phone.touch.TouchElement { *; }
+-dontwarn org.slf4j.**

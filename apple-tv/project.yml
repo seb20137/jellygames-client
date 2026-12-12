@@ -1,0 +1,65 @@
+name: JeuxTV
+options:
+  bundleIdPrefix: org.jellygames
+  deploymentTarget:
+    tvOS: "26.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.2.0"
+    CURRENT_PROJECT_VERSION: "2"
+    DEVELOPMENT_TEAM: ""
+    # Groupe d'apps partagé par l'app et l'extension du bandeau (à changer si tu publies ta version)
+    JG_APP_GROUP: group.org.jellygames.tv
+  configs:
+    # No path of the build machine in the app (they hold the Mac's user name): source paths
+    # rewritten relative to the project, debug symbols stripped from the published binaries
+    Release:
+      OTHER_SWIFT_FLAGS: "$(inherited) -file-prefix-map $(SRCROOT)=. -debug-prefix-map $(SRCROOT)=. -debug-prefix-map $(OBJROOT)=build"
+      DEPLOYMENT_POSTPROCESSING: YES
+      STRIP_INSTALLED_PRODUCT: YES
+      COPY_PHASE_STRIP: YES
+      STRIP_STYLE: debugging
+targets:
+  JeuxTV:
+    type: application
+    platform: tvOS
+    sources:
+      - JeuxTV
+      - Shared
+    dependencies:
+      - framework: Frameworks/LiveKitWebRTC.xcframework
+        embed: true
+        codeSign: true
+      - target: TopShelf
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.jellygames.tv
+        PRODUCT_NAME: JeuxTV
+        INFOPLIST_FILE: JeuxTV/Resources/Info.plist
+        CODE_SIGN_ENTITLEMENTS: JeuxTV/JeuxTV.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: "App Icon & Top Shelf Image"
+        TARGETED_DEVICE_FAMILY: "3"
+        ENABLE_BITCODE: NO
+        CODE_SIGN_STYLE: Automatic
+
+  # Bandeau du haut de l'écran d'accueil (Top Shelf) : la partie en cours et les derniers jeux
+  TopShelf:
+    type: app-extension
+    platform: tvOS
+    sources:
+      - TopShelf
+      - Shared
+    dependencies:
+      - sdk: TVServices.framework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.jellygames.tv.topshelf
+        PRODUCT_NAME: TopShelf
+        INFOPLIST_FILE: TopShelf/Info.plist
+        CODE_SIGN_ENTITLEMENTS: TopShelf/TopShelf.entitlements
+        TARGETED_DEVICE_FAMILY: "3"
+        CODE_SIGN_STYLE: Automatic
+        APPLICATION_EXTENSION_API_ONLY: YES

@@ -19,8 +19,8 @@ android {
         applicationId = "org.jellygames.tv"
         minSdk = 28
         targetSdk = 36
-        versionCode = 9
-        versionName = "0.2.7"
+        versionCode = 10
+        versionName = "1.0.0"
     }
 
     // tv : l'appli Android TV (inchangée) ; retroid : l'appli pour la Retroid Pocket (console portable

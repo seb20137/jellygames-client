@@ -1,4 +1,4 @@
-Première version de **JellyGames pour téléphone**, pour téléphones et tablettes Android (Android 9+). Elle s'installe à côté des applis TV.
+**JellyGames pour téléphone 1.0**, pour téléphones et tablettes Android (Android 9+). Elle s'installe à côté des applis TV.
 
 ### Télécharger
 - **`JellyGames-Telephone-…-arm64-v8a.apk`** : presque tous les téléphones récents.
@@ -20,4 +20,4 @@ Ouvre l'APK sur le téléphone (autorise l'installation d'applis inconnues), ou 
 - Hors Wi-Fi : avertissement et qualité réduite proposée
 - Ajouter : jeux Steam, ROM choisies directement sur le téléphone
 
-Il faut un serveur avec le plugin JellyGames 0.22.4 ou plus récent ([jellyfin-games](https://github.com/seb20137/jellyfin-games)).
+Il faut un serveur avec le plugin JellyGames 1.0 (0.22.4 au minimum) ([jellyfin-games](https://github.com/seb20137/jellyfin-games)).

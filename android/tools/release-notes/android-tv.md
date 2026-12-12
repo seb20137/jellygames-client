@@ -1,4 +1,4 @@
-Première version publiée de **JellyGames pour Android TV**, pour les TV et boîtiers Android TV / Google TV. Pour les TV modestes (1 Go de RAM), prends plutôt **JellyGames Lite** ; pour la Retroid Pocket 5, **JellyGames Retroid**.
+**JellyGames pour Android TV 1.0**, pour les TV et boîtiers Android TV / Google TV. Pour les TV modestes (1 Go de RAM), prends plutôt **JellyGames Lite** ; pour la Retroid Pocket 5, **JellyGames Retroid**.
 
 ### Télécharger
 - **`JellyGames-TV-…-armeabi-v7a.apk`** : la plupart des TV et boîtiers Android TV / Google TV (Android 9+).
@@ -6,6 +6,9 @@ Première version publiée de **JellyGames pour Android TV**, pour les TV et bo�
 - Les fichiers `x86` / `x86_64` servent aux émulateurs.
 
 Installation : `adb install <fichier>.apk`, ou ouvre l'APK depuis une clé USB ou l'appli *Downloader* (autorise les applis inconnues). Détails dans le [README Android](https://github.com/seb20137/jellygames-client/tree/main/android#readme).
+
+### Nouveau depuis la 0.2.5
+- La fiche d'un jeu garde toujours ses boutons entiers (le résumé se raccourcit quand la place manque)
 
 ### Au programme
 - Bibliothèque au style Apple TV : carrousel à la une, rayons par console, fond qui suit la sélection, verre flouté
@@ -16,4 +19,4 @@ Installation : `adb install <fichier>.apk`, ou ouvre l'APK depuis une clé USB o
 - Ajouter : jeux Steam, ROM depuis un téléphone (QR code) ou une clé USB
 - Écran d'accueil Android TV : *Continuer* et chaîne *Derniers jeux*
 
-Il faut un serveur avec le plugin JellyGames 0.22.4 ou plus récent ([jellyfin-games](https://github.com/seb20137/jellyfin-games)).
+Il faut un serveur avec le plugin JellyGames 1.0 (0.22.4 au minimum) ([jellyfin-games](https://github.com/seb20137/jellyfin-games)).

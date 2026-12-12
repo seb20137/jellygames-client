@@ -1,4 +1,4 @@
-Première version publiée de **JellyGames Lite**, pour les TV Android modestes (1 Go de RAM, Android 7+).
+**JellyGames Lite 1.0**, pour les TV Android modestes (1 Go de RAM, Android 7+).
 
 ### Télécharger
 - **`JellyGames-Lite-…-armeabi-v7a.apk`** : la plupart des TV et boîtiers d'entrée de gamme.
@@ -15,4 +15,4 @@ Elle s'installe à côté de JellyGames (la version complète). Installation : `
 - En direct : rejoindre ou regarder la partie d'un ami
 - ROM envoyées depuis un téléphone par QR code
 
-Il faut un serveur avec le plugin JellyGames 0.22.4 ou plus récent ([jellyfin-games](https://github.com/seb20137/jellyfin-games)).
+Il faut un serveur avec le plugin JellyGames 1.0 (0.22.4 au minimum) ([jellyfin-games](https://github.com/seb20137/jellyfin-games)).

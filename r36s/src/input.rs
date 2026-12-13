@@ -77,7 +77,7 @@ impl Input {
                 }
             }
             Event::KeyDown { keycode: Some(k), repeat: false, .. } => {
-                if *k == Keycode::Backspace { out.push(Nav::Back); }
+                if *k == Keycode::Backspace || (self.text_mode && *k == Keycode::Delete) { out.push(Nav::Back); }
                 if self.text_mode {
                     match *k {
                         Keycode::Return | Keycode::KpEnter => { out.push(Nav::Start); return; }
@@ -88,7 +88,11 @@ impl Input {
                 if let Some(n) = Self::key(*k) { self.press(n, out); }
             }
             Event::KeyUp { keycode: Some(k), .. } => { if let Some(n) = Self::key(*k) { self.release(n); } }
-            Event::TextInput { text, .. } => self.typed.push(text.clone()),
+            // Wayland envoie aussi Retour arrière / Suppr comme caractères de contrôle : on les ignore
+            Event::TextInput { text, .. } => {
+                let t: String = text.chars().filter(|c| !c.is_control()).collect();
+                if !t.is_empty() { self.typed.push(t); }
+            }
             _ => {}
         }
     }

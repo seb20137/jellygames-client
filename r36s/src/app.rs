@@ -81,9 +81,13 @@ fn cycle<T: PartialEq + Copy>(list: &[T], cur: T, dir: i32) -> T {
     list[((i + dir).rem_euclid(list.len() as i32)) as usize]
 }
 
-fn normalize(server: &str) -> String {
+/// Adresses à essayer : celle tapée, ou https puis http si aucun protocole (ou « http:// » seul
+/// pré-rempli suivi d'un nom de domaine) n'est vraiment choisi.
+fn candidates(server: &str) -> Vec<String> {
     let s = server.trim().trim_end_matches('/');
-    if s.starts_with("http://") || s.starts_with("https://") { s.into() } else { format!("http://{s}") }
+    let bare = s.strip_prefix("https://").or_else(|| s.strip_prefix("http://")).unwrap_or(s);
+    if s.starts_with("https://") { vec![s.into()] }
+    else { vec![format!("https://{bare}"), format!("http://{bare}")] }
 }
 
 impl App {
@@ -127,15 +131,24 @@ impl App {
     }
 
     fn check_server(&mut self) {
-        let server = normalize(&self.server_edit);
-        self.server_edit = server.clone();
+        let tries = candidates(&self.server_edit);
         self.busy = true;
         let dev = self.cfg.device_id.clone();
-        let s2 = server.clone();
-        self.job(move || Api::new(&s2, None, &dev).server_name(), move |app, r| {
+        self.job(move || {
+            let mut err = String::new();
+            for t in &tries {
+                match Api::new(t, None, &dev).probe() {
+                    Ok(r) => return Ok(r),
+                    Err(e) => { log!("{t} : {e}"); if err.is_empty() || t.starts_with("http://") && !tries[0].starts_with("https://") { err = e; } }
+                }
+            }
+            Err(err)
+        }, move |app, r| {
             app.busy = false;
             match r {
-                Ok(name) => {
+                Ok((name, server)) => {
+                    log!("serveur « {name} » : {server}");
+                    app.server_edit = server.clone();
                     app.cfg.server = server;
                     app.cfg.server_name = name;
                     app.cfg.save();

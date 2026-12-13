@@ -86,6 +86,20 @@ impl Api {
         serde_json::from_str(&t).map_err(|e| format!("Réponse illisible ({e})"))
     }
 
+    /// Vérifie un serveur ; renvoie (nom, adresse finale) en suivant les redirections
+    /// (http → https : les POST ne survivent pas à une redirection, il faut garder l'adresse finale).
+    pub fn probe(&self) -> Result<(String, String), String> {
+        use ureq::ResponseExt;
+        let path = "/System/Info/Public";
+        let mut r = self.agent.get(&self.url(path)).header("Accept", "application/json").call().map_err(|e| e.to_string())?;
+        if r.status().as_u16() != 200 { return Err(format!("HTTP {}", r.status().as_u16())); }
+        let fin = r.get_uri().to_string();
+        let base = fin.split_once(path).map(|(b, _)| b.to_string()).unwrap_or_else(|| self.base.clone());
+        let v: Value = serde_json::from_str(&r.body_mut().read_to_string().unwrap_or_default()).map_err(|_| "Ce n'est pas un serveur Jellyfin".to_string())?;
+        let name = v["ServerName"].as_str().ok_or("Ce n'est pas un serveur Jellyfin")?.trim().to_string();
+        Ok((name, base.trim_end_matches('/').to_string()))
+    }
+
     pub fn server_name(&self) -> Result<String, String> {
         let v = self.json("GET", "/System/Info/Public", None)?;
         Ok(v["ServerName"].as_str().unwrap_or("Jellyfin").to_string())

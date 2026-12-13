@@ -47,6 +47,7 @@ class StreamSession(
     val slotTaken = MutableStateFlow(false)
 
     private val appContext = context.applicationContext
+    private val wifiLocks = WifiLocks(appContext)
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val guest = streamUrl.queryParameter("guest")?.toIntOrNull()
     private val spectator = streamUrl.queryParameter("spectator") == "1"
@@ -80,6 +81,7 @@ class StreamSession(
     }
 
     fun start() {
+        wifiLocks.acquire()
         control.start()
         Log.info("Stream : $prefix")
         scope.launch {
@@ -268,6 +270,7 @@ class StreamSession(
     fun stop() {
         if (stopped) return
         stopped = true
+        wifiLocks.release()
         mic.stop()
         control.stop()
         gamepads.stop()

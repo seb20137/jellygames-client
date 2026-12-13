@@ -19,6 +19,7 @@ canal de données). Pas de WebView.
 | [**JellyGames Lite**](#lite) | Petites TV et box (1 Go de RAM) | Android 7+ | [`.apk`](https://github.com/seb20137/jellygames-client/releases?q=android-tv-lite) |
 | [**JellyGames Retroid**](#retroid) | Consoles portables Android : Retroid Pocket 5, AYN… | Android 9+ | [`.apk`](https://github.com/seb20137/jellygames-client/releases?q=android-retroid) |
 | [**JellyGames pour téléphone**](#téléphone) | Téléphones et tablettes | Android 9+ | [`.apk`](https://github.com/seb20137/jellygames-client/releases?q=android-phone) |
+| [**JellyGames pour R36S**](#r36s) | R36S et ses clones (consoles RK3326) | ArkOS, dArkOS | [`.zip`](https://github.com/seb20137/jellygames-client/releases?q=r36s) |
 
 Toutes s'installent côte à côte. Dans un navigateur, JellyGames n'a pas besoin d'appli : il fait
 partie de la page web de Jellyfin.
@@ -113,6 +114,31 @@ Pour téléphones et tablettes, au même style Liquid Glass :
 
 ![Commandes tactiles](docs/screenshots/phone-touch-controls.jpg)
 
+## R36S
+
+**JellyGames pour R36S** est une petite appli Linux native (Rust, SDL2) pour la R36S et ses
+clones sous **ArkOS** ou **dArkOS**, installée comme un port PortMaster dans *Ports* :
+
+- pensée pour l'écran 640×480 et les seuls boutons de la console : adresse du serveur au clavier
+  à l'écran, Connexion rapide, carrousel d'affiches par console, fiche du jeu, réglages ;
+- le jeu est diffusé en **640×360**, la largeur de l'écran (`Play?res=`, plugin 1.0.1+), décodé
+  par le processeur — environ 3 Mbit/s ;
+- **Select + Start tenus 1 s** : reprendre, reconnecter, statistiques, arrêter la partie, ou
+  revenir à l'accueil en laissant la partie tourner ;
+- un seul binaire qui n'a besoin que du SDL2 de la console ; il tourne aussi sur un PC Linux pour
+  les tests.
+
+**Installer** : décompresse `JellyGames-R36S-<version>.zip` à la racine de la partition des ROMs
+de la carte SD (`ports/JellyGames.sh` + `ports/jellygames/`), puis redémarre EmulationStation. Il
+faut le Wi-Fi (dongle USB sur la R36S). **Compiler et tester sur un PC** : voir
+[`r36s/`](r36s/README.fr.md).
+
+| Accueil | Fiche du jeu |
+|---|---|
+| ![Accueil R36S](docs/screenshots/r36s-home.png) | ![Fiche du jeu R36S](docs/screenshots/r36s-game-page.png) |
+| **Connexion rapide** | **Réglages** |
+| ![Connexion rapide R36S](docs/screenshots/r36s-quick-connect.png) | ![Réglages R36S](docs/screenshots/r36s-settings.png) |
+
 ## Installer une appli Android
 
 Prends l'APK qui correspond au processeur : `arm64-v8a` pour les appareils récents (Retroid
@@ -132,6 +158,7 @@ par-dessus la version précédente.
 apple-tv/   l'appli tvOS (SwiftUI, projet XcodeGen, WebRTC LiveKit) — compiler : apple-tv/README.md
 android/    les quatre applis Android sur un tronc commun (Kotlin, Compose, stream-webrtc-android) :
             app-full (variantes Android TV + Retroid), app-lite, app-phone, core-* — compiler : android/README.md
+r36s/       l'appli R36S (Rust, SDL2, libdatachannel, FFmpeg) — compilation et tests sur PC : r36s/README.fr.md
 docs/       captures d'écran
 ```
 

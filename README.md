@@ -18,6 +18,7 @@ decoded by the device's hardware, Opus audio, controllers over a data channel). 
 | [**JellyGames Lite**](#lite) | Small TVs and boxes (1 GB of RAM) | Android 7+ | [`.apk`](https://github.com/seb20137/jellygames-client/releases?q=android-tv-lite) |
 | [**JellyGames Retroid**](#retroid) | Android handhelds: Retroid Pocket 5, AYN… | Android 9+ | [`.apk`](https://github.com/seb20137/jellygames-client/releases?q=android-retroid) |
 | [**JellyGames for phones**](#phone) | Phones and tablets | Android 9+ | [`.apk`](https://github.com/seb20137/jellygames-client/releases?q=android-phone) |
+| [**JellyGames for R36S**](#r36s) | R36S and clones (RK3326 handhelds) | ArkOS, dArkOS | [`.zip`](https://github.com/seb20137/jellygames-client/releases?q=r36s) |
 
 All of them can be installed side by side. In a browser, JellyGames needs no app: it is part of
 Jellyfin's web page.
@@ -109,6 +110,29 @@ For phones and tablets, with the same Liquid Glass look:
 
 ![Touch controls](docs/screenshots/phone-touch-controls.jpg)
 
+## R36S
+
+**JellyGames for R36S** is a small native Linux app (Rust, SDL2) for the R36S and its clones
+under **ArkOS** or **dArkOS**, installed as a PortMaster-style port in *Ports*:
+
+- made for the 640×480 screen and the console's buttons only: server address on an on-screen
+  keyboard, Quick Connect, a cover carousel per console, game page, settings;
+- the game is streamed at **640×360**, the screen's width (`Play?res=`, plugin 1.0.1+), decoded
+  by the processor — about 3 Mb/s;
+- **Select + Start held 1 s**: resume, reconnect, stats, stop the game, or back home with the game
+  still running;
+- one binary that only needs the console's SDL2; it also runs on a Linux PC for testing.
+
+**Install**: unzip `JellyGames-R36S-<version>.zip` at the root of the SD card's ROMs partition
+(`ports/JellyGames.sh` + `ports/jellygames/`), then restart EmulationStation. Wi-Fi is needed (a
+USB dongle on the R36S). **Build and test on a PC**: see [`r36s/`](r36s/README.md).
+
+| Home | Game page |
+|---|---|
+| ![R36S home](docs/screenshots/r36s-home.png) | ![R36S game page](docs/screenshots/r36s-game-page.png) |
+| **Quick Connect** | **Settings** |
+| ![R36S Quick Connect](docs/screenshots/r36s-quick-connect.png) | ![R36S settings](docs/screenshots/r36s-settings.png) |
+
 ## Install an Android app
 
 Pick the APK that matches the processor: `arm64-v8a` for recent devices (Retroid Pocket 5,
@@ -127,6 +151,7 @@ apps. All APKs are signed with the same key, so updates install over the previou
 apple-tv/   the tvOS app (SwiftUI, XcodeGen project, LiveKit WebRTC) — build: apple-tv/README.md
 android/    the four Android apps on a shared core (Kotlin, Compose, stream-webrtc-android):
             app-full (Android TV + Retroid flavors), app-lite, app-phone, core-*  — build: android/README.md
+r36s/       the R36S app (Rust, SDL2, libdatachannel, FFmpeg) — build and PC tests: r36s/README.md
 docs/       screenshots
 ```
 

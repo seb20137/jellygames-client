@@ -1,0 +1,26 @@
+[package]
+name = "jellygames-r36s"
+version = "0.2.0"
+edition = "2024"
+description = "JellyGames pour consoles portables Linux (R36S / ArkOS) : stream WebRTC Selkies, SDL2"
+license = "GPL-3.0-only"
+
+[dependencies]
+datachannel-sys = { version = "0.23", features = ["media", "vendored"] }
+ffmpeg-sys-next = { version = "8", default-features = false, features = ["avcodec", "static"] }
+sdl2 = { version = "0.38", default-features = false, features = ["unsafe_textures"] }
+fontdue = "0.9"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+opus = "0.3"
+tungstenite = { version = "0.27", features = ["rustls-tls-webpki-roots"] }
+ureq = { version = "3", features = ["json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = true

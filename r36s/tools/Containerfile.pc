@@ -1,0 +1,13 @@
+# Image de compilation pour le PC (Fedora 44, comme l'hôte : le binaire tourne directement dessus).
+FROM registry.fedoraproject.org/fedora:44
+RUN dnf -y install rust cargo cmake gcc gcc-c++ make perl nasm pkgconf-pkg-config clang-devel \
+      SDL2-devel opus-devel git curl xz && dnf clean all
+# FFmpeg minimal (décodeur H.264 seul), statique
+ARG FFMPEG=7.1.2
+RUN curl -sL https://ffmpeg.org/releases/ffmpeg-$FFMPEG.tar.xz | tar xJ -C /tmp && cd /tmp/ffmpeg-$FFMPEG && \
+    ./configure --prefix=/opt/ffmpeg --disable-everything --disable-programs --disable-doc --disable-network \
+      --disable-autodetect --enable-static --disable-shared --enable-pic \
+      --enable-decoder=h264 --enable-parser=h264 --disable-avformat --disable-avfilter --disable-avdevice \
+      --disable-swresample --disable-postproc --enable-swscale && \
+    make -j$(nproc) && make install && rm -rf /tmp/ffmpeg-$FFMPEG
+ENV FFMPEG_DIR=/opt/ffmpeg PKG_CONFIG_PATH=/opt/ffmpeg/lib/pkgconfig CARGO_HOME=/cargo

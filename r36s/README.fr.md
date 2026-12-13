@@ -30,18 +30,28 @@ Linux, ce qui sert à le développer et le tester.
   (Nintendo par défaut, comme les lettres de la R36S), bouton « valider » à droite (A, disposition
   Nintendo) ou en bas, statistiques, effacer les images, déconnexion, quitter.
 
-Les images des jeux sont téléchargées une fois, réduites et gardées dans `conf/cache/` (la R36S
-ne décode jamais deux fois un fond en 4K).
+**Catégorie dans EmulationStation** : au premier lancement, JellyGames ajoute sa catégorie à
+`es_systems.cfg` (sur le modèle de Ports, sauvegarde `es_systems.cfg.avant-jellygames`) avec un
+raccourci par jeu, son affiche, sa description et son année (`gamelist.xml`). Un jeu lancé de là
+démarre directement, et quitter la partie ramène à EmulationStation.
+
+**Léger et rapide** : la bibliothèque du dernier lancement s'affiche tout de suite (le serveur la
+rafraîchit derrière) ; les affiches sont téléchargées une fois, réduites et gardées dans
+`conf/cache/`, le fond flou est tiré de l'affiche ; polices réduites aux caractères latins. Mesuré
+sur PC (rendu logiciel) : ~22 Mo de mémoire propre au repos, ~40 Mo en parcourant 41 jeux.
 
 ![Accueil](../docs/screenshots/r36s-home.png)
 
 ## Installer sur la console
 
-1. Récupère `JellyGames-R36S-<version>.zip` (releases, ou `tools/package.sh`).
-2. Décompresse-le à la racine de la partition des ROMs de la carte SD (ArkOS : `EASYROMS`) : tu
-   obtiens `ports/JellyGames.sh` et `ports/jellygames/`.
-3. Redémarre EmulationStation : **JellyGames** est dans *Ports*. Il faut le Wi-Fi (dongle USB sur
-   la R36S).
+1. Récupère `JellyGames-R36S-<version>.zip` (releases, ou `tools/package.sh`) et décompresse-le.
+2. Glisse son dossier `ports` dans la partition des ROMs de la carte SD (ArkOS : `EASYROMS`).
+3. Lance *Ports* → **JellyGames**. Il faut le Wi-Fi (dongle USB si la console n'en a pas).
+
+Le zip contient **`Tuto JellyGames.html`**, un tuto illustré pour quelqu'un qui n'y connaît rien.
+Pour un proche, `tools/package.sh --server https://ton-serveur` prépare un zip où l'adresse du
+serveur est déjà réglée (`ports/jellygames/server.txt`) : il n'a plus qu'à valider un code de
+Connexion rapide. Ce zip-là contient ton adresse : donne-le, ne le publie pas.
 
 Le lanceur prend la correspondance des boutons de PortMaster s'il est installé (c'est le cas sur
 ArkOS), sinon celle de SDL. Journal : `ports/jellygames/log.txt`. Réglages et connexion :
@@ -52,12 +62,12 @@ ArkOS), sinon celle de SDL. Journal : `ports/jellygames/log.txt`. Réglages et c
 Rien à installer : tout se compile dans podman (images préparées au premier lancement).
 
 ```sh
-cd jellygames-client/r36s
+cd ~/jellyfin-games/r36s
 tools/pc.sh                      # compile seulement
 target/pc/release/jellygames-r36s                  # l'appli en fenêtre 640×480 (écran de la R36S)
 target/pc/release/jellygames-r36s --window 960x720 # plus grande
 tools/arm.sh                     # binaire aarch64 pour ArkOS (image Debian buster : glibc 2.28)
-tools/package.sh                 # dist/JellyGames-R36S-<version>.zip
+tools/package.sh                 # dist/JellyGames-R36S-<version>.zip (+ --server URL : serveur pré-réglé)
 ```
 
 Touches du PC : flèches, Entrée = A, Retour arrière/Échap = B, F1 = Start, F2 = Select,

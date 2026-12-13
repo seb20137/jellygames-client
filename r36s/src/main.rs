@@ -13,6 +13,7 @@ mod app;
 mod art;
 mod audio;
 mod config;
+mod es;
 mod input;
 mod log;
 mod osk;
@@ -37,6 +38,14 @@ fn main() {
         Some("login") => cmd_login(&args[1..]),
         Some("quickconnect") => cmd_quickconnect(&args[1..]),
         Some("games") => cmd_games(),
+        // lanceur de la console : ajoute la catégorie à es_systems.cfg (copie modifiée dans <sortie>)
+        Some("--es-install") => match (args.get(1), args.get(2), args.get(3)) {
+            (Some(src), Some(out), Some(dir)) => std::fs::read_to_string(src).map_err(|e| e.to_string()).and_then(|t| match es::install_system(&t, dir) {
+                Some(n) => std::fs::write(out, n).map_err(|e| e.to_string()),
+                None => Err("catégorie déjà présente".into()),
+            }),
+            _ => Err("usage : --es-install <es_systems.cfg> <sortie> <dossier>".into()),
+        },
         Some("-h") | Some("--help") | Some("help") => { eprintln!("{}", usage()); Ok(()) }
         _ => run(&args),
     };

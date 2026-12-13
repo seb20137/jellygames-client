@@ -70,7 +70,11 @@ pub struct App {
     last_session_poll: Instant,
     t0: Instant,
     autoplay: Option<String>,
+    /// Lancé depuis EmulationStation pour un jeu : on revient à la console en quittant le jeu.
+    direct: bool,
 }
+
+fn library_cache() -> std::path::PathBuf { crate::config::dir().join("library.json") }
 
 const QUALITIES: [(&str, &str); 3] = [("640x360", "640×360 (écran R36S)"), ("854x480", "854×480"), ("1280x720", "1280×720 (720p)")];
 const BITRATES: [u32; 5] = [2000, 3000, 5000, 8000, 0];
@@ -97,9 +101,10 @@ impl App {
         let mut app = App {
             cfg, api: None, art: None, screen: Screen::Setup { focus: 0 }, osk: None, dialog: None, toast: None, busy: false,
             tx, rx, server_edit, games: Vec::new(), tabs: vec!["Tous".into()], tab: 0, sel: HashMap::new(), anim: 0.0,
-            session: None, loaded: false, loading: false, quit: false, audio, last_session_poll: Instant::now(), t0: Instant::now(), autoplay,
+            session: None, loaded: false, loading: false, quit: false, audio, last_session_poll: Instant::now(), t0: Instant::now(), direct: autoplay.is_some(), autoplay,
         };
         if app.cfg.logged_in() { app.logged_in(); }
+        else if !app.cfg.server.is_empty() { app.check_server(); } // serveur pré-réglé : droit à la connexion
         app
     }
 
@@ -127,7 +132,18 @@ impl App {
         let api = Api::new(&self.cfg.server, self.cfg.token.clone(), &self.cfg.device_id);
         self.art = Some(Art::new(api.clone()));
         self.api = Some(api);
-        self.enter_home();
+        // la bibliothèque du dernier lancement s'affiche tout de suite ; le serveur la rafraîchit
+        if let Ok(t) = std::fs::read_to_string(library_cache()) {
+            if let Ok((games, _)) = crate::api::parse_library(&t) { self.set_games(games); }
+        }
+        let cached = self.autoplay.as_ref().and_then(|id| self.game(id));
+        if let Some(g) = cached {
+            self.autoplay = None;
+            self.launch(g);
+            self.refresh();
+        } else {
+            self.enter_home();
+        }
     }
 
     fn check_server(&mut self) {
@@ -239,11 +255,13 @@ impl App {
         self.job(move || api.library(), |app, r| {
             app.loading = false;
             match r {
-                Ok((games, session)) => {
+                Ok((games, session, raw)) => {
+                    let _ = std::fs::write(library_cache(), &raw);
+                    if let Some(a) = &app.api { crate::es::sync(&games, a); }
                     app.set_games(games);
                     app.session = session;
                     app.loaded = true;
-                    if let Some(id) = app.autoplay.take() {
+                    if let Some(id) = app.autoplay.take().filter(|_| matches!(app.screen, Screen::Home)) {
                         match app.games.iter().find(|g| g.id == id).cloned() {
                             Some(g) => app.launch(g),
                             None => app.toast(format!("Jeu introuvable : {id}")),
@@ -364,7 +382,8 @@ impl App {
         self.session = Some(session);
         log!("partie prête ({sid})");
         let settings = Settings { resolution: self.cfg.res.clone(), fps: self.cfg.fps, bitrate_kbps: self.cfg.bitrate };
-        let p = Player::new(&self.audio, prefix, ice, settings, game, sid, self.cfg.stats);
+        let mut p = Player::new(&self.audio, prefix, ice, settings, game, sid, self.cfg.stats);
+        p.direct = self.direct;
         self.last_session_poll = Instant::now();
         self.screen = Screen::Play(Box::new(p));
     }
@@ -374,6 +393,7 @@ impl App {
         l.cancel.store(true, Ordering::Relaxed);
         let id = l.game.id.clone();
         let api = self.api();
+        if self.direct { self.busy = true; self.job(move || api.stop(), |app, _| app.quit = true); return; }
         self.job(move || api.stop(), |app, _| app.refresh());
         self.session = None;
         self.screen = Screen::Detail { id, focus: 0 };
@@ -391,6 +411,13 @@ impl App {
             self.cfg.stats = p.stats;
         }
         let id = if let Screen::Play(p) = &self.screen { p.game.id.clone() } else { String::new() };
+        if self.direct {
+            // retour à EmulationStation (après avoir arrêté la partie si demandé)
+            self.screen = Screen::Home;
+            self.cfg.save();
+            if stop { self.busy = true; let api = self.api(); self.job(move || api.stop(), |app, _| app.quit = true); } else { self.quit = true; }
+            return;
+        }
         self.screen = Screen::Home;
         if stop { self.stop_session(); } else { self.refresh(); }
         // reste sur le jeu qu'on vient de quitter

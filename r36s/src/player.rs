@@ -29,6 +29,8 @@ pub struct Player {
     first_frame: Option<Instant>,
     pub stats: bool,
     fps: (u64, Instant, f32),
+    /// Lancé depuis EmulationStation : « retour » ramène à la console, pas à l'accueil.
+    pub direct: bool,
 }
 
 impl Player {
@@ -42,7 +44,7 @@ impl Player {
             Err(e) => { log!("son indisponible : {e}"); None }
         };
         Player { stream, game, session_id, pads: HashMap::new(), tex: None, _audio: dev, menu: None, started: Instant::now(),
-            first_frame: None, stats, fps: (0, Instant::now(), 0.0) }
+            first_frame: None, stats, fps: (0, Instant::now(), 0.0), direct: false }
     }
 
     /// Événement brut (menu fermé) : manettes et clavier vers le jeu.
@@ -96,7 +98,7 @@ impl Player {
     fn items(&self) -> Vec<String> {
         vec!["Reprendre".into(), "Reconnecter le stream".into(),
             format!("Statistiques : {}", if self.stats { "affichées" } else { "masquées" }),
-            "Arrêter la partie".into(), "Retour à l'accueil (la partie continue)".into()]
+            "Arrêter la partie".into(), if self.direct { "Retour à la console (la partie continue)".into() } else { "Retour à l'accueil (la partie continue)".into() }]
     }
 
     pub fn menu_nav(&mut self, n: Nav) -> Action {

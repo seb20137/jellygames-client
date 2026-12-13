@@ -22,6 +22,7 @@ pub struct Game {
     pub description: String,
     pub year: String,
     pub genre: String,
+    pub developer: String,
     pub has_cover: bool,
     /// Versions des images : cover, poster, background, logo.
     pub art: std::collections::HashMap<String, u64>,
@@ -41,6 +42,7 @@ impl Api {
         let agent: ureq::Agent = ureq::Agent::config_builder()
             .http_status_as_error(false)
             .timeout_global(Some(Duration::from_secs(20)))
+            .timeout_connect(Some(Duration::from_secs(5)))
             .build().into();
         let device = std::env::var("JG_DEVICE").unwrap_or_else(|_| if cfg!(target_arch = "aarch64") { "R36S".into() } else { "PC".into() });
         Api { base: base.trim_end_matches('/').to_string(), token, device, device_id: device_id.to_string(), agent }
@@ -129,9 +131,17 @@ impl Api {
         Ok((tok, v["User"]["Name"].as_str().unwrap_or("").to_string()))
     }
 
-    /// Jeux prêts et partie en cours du joueur.
-    pub fn library(&self) -> Result<(Vec<Game>, Option<Value>), String> {
-        let v = self.json("GET", "/Games/Library", None)?;
+    /// Jeux prêts et partie en cours du joueur, avec la réponse brute (gardée sur disque pour
+    /// afficher l'accueil tout de suite au lancement suivant).
+    pub fn library(&self) -> Result<(Vec<Game>, Option<Value>, String), String> {
+        let t = self.request("GET", "/Games/Library", None)?;
+        let (g, s) = parse_library(&t)?;
+        Ok((g, s, t))
+    }
+}
+
+pub fn parse_library(t: &str) -> Result<(Vec<Game>, Option<Value>), String> {
+        let v: Value = serde_json::from_str(t).map_err(|e| format!("Réponse illisible ({e})"))?;
         let s = |g: &Value, k: &str| g[k].as_str().unwrap_or("").trim().to_string();
         let games = v["games"].as_array().map(|a| a.iter()
             .filter(|g| g["ready"].as_bool() != Some(false) && g["unavailable"].is_null() && g["install"].is_null())
@@ -143,6 +153,7 @@ impl Api {
                 description: s(g, "description"),
                 year: s(g, "year"),
                 genre: s(g, "genre"),
+                developer: s(g, "developer"),
                 has_cover: g["hasCover"].as_bool().unwrap_or(false),
                 art: g["art"].as_object().map(|o| o.iter().filter_map(|(k, v)| v.as_u64().map(|n| (k.clone(), n))).collect()).unwrap_or_default(),
             }).collect()).unwrap_or_default();
@@ -150,7 +161,9 @@ impl Api {
         games.sort_by_cached_key(|g| g.name.to_lowercase());
         let session = if v["session"].is_object() { Some(v["session"].clone()) } else { None };
         Ok((games, session))
-    }
+}
+
+impl Api {
 
     /// Corps brut (images).
     pub fn bytes(&self, path: &str) -> Result<Vec<u8>, String> {

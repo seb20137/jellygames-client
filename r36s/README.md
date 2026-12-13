@@ -32,15 +32,26 @@ Linux PC, which is how it is developed and tested.
   the game sees (Nintendo by default, as labelled on the R36S), confirm button on the right (A,
   Nintendo layout) or at the bottom, stats, clear cached images, sign out, quit.
 
-Game art is downloaded once, shrunk and kept in `conf/cache/` (the R36S never decodes a 4K
-background twice).
+**EmulationStation category**: on first launch JellyGames adds its own system to
+`es_systems.cfg` (modelled on Ports, backup `es_systems.cfg.avant-jellygames`) with one entry per
+game, its poster, description and year (`gamelist.xml`). A game started from there launches
+directly, and leaving it returns to EmulationStation.
+
+**Light and quick**: the last library shows at once (the server refreshes it behind); posters are
+downloaded once, shrunk and kept in `conf/cache/`, the blurred background comes from the poster;
+fonts are cut down to Latin. Measured on a PC (software rendering): ~22 MB of the app's own memory
+idle, ~40 MB after browsing 41 games.
 
 ## Install on the console
 
-1. Get `JellyGames-R36S-<version>.zip` (releases, or `tools/package.sh`).
-2. Unzip it at the root of the SD card's ROMs partition (ArkOS: `EASYROMS`) so you get
-   `ports/JellyGames.sh` and `ports/jellygames/`.
-3. Restart EmulationStation: **JellyGames** is in *Ports*. Wi-Fi is needed (a USB dongle on the R36S).
+1. Get `JellyGames-R36S-<version>.zip` (releases, or `tools/package.sh`) and unzip it.
+2. Drag its `ports` folder into the SD card's ROMs partition (ArkOS: `EASYROMS`).
+3. Start *Ports* → **JellyGames**. Wi-Fi is needed (a USB dongle if the console has none).
+
+The zip holds **`Tuto JellyGames.html`**, an illustrated step-by-step guide (French) for
+non-technical people. For a friend, `tools/package.sh --server https://your-server` makes a zip
+with the server address already set (`ports/jellygames/server.txt`): they only approve a Quick
+Connect code. That zip contains your address: hand it over, don't publish it.
 
 The launcher uses PortMaster's controller mapping when PortMaster is installed (it is on ArkOS),
 otherwise SDL's own. Logs: `ports/jellygames/log.txt`. Settings and sign-in:

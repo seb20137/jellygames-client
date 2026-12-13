@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JellyGames sur ta R36S — le tuto</title>
+<style>
+  :root { --bg: #f6f5f2; --card: #fff; --ink: #1d1d22; --soft: #5b5b66; --accent: #00a4dc; --violet: #aa5cc3; --line: #e3e1db; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #131318; --card: #1d1d25; --ink: #f1f0ee; --soft: #a9a8b3; --line: #2d2d38; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 34px; line-height: 1.15; margin: 0 0 6px; }
+  h1 .j { color: var(--ink); } h1 .g { color: var(--accent); }
+  .lead { color: var(--soft); margin: 0 0 28px; font-size: 19px; }
+  .need { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; margin-bottom: 28px; }
+  .need h2 { font-size: 18px; margin: 0 0 8px; }
+  .need ul { margin: 0; padding-left: 22px; }
+  .step { display: grid; grid-template-columns: 52px 1fr; gap: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; margin-bottom: 16px; }
+  .num { width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: 22px; display: grid; place-items: center; }
+  .step h2 { font-size: 21px; margin: 6px 0 8px; }
+  .step p, .step ol, .step ul { margin: 0 0 10px; }
+  .step ol, .step ul { padding-left: 22px; }
+  .step li { margin-bottom: 4px; }
+  img { display: block; width: 100%; max-width: 480px; border-radius: 10px; margin: 12px 0 4px; border: 1px solid var(--line); }
+  .k { display: inline-block; min-width: 26px; padding: 0 7px; border-radius: 6px; background: var(--ink); color: var(--bg); font-weight: 700; font-size: 15px; text-align: center; }
+  .tip { border-left: 4px solid var(--violet); padding: 4px 0 4px 14px; color: var(--soft); margin: 10px 0 0; }
+  .faq { margin-top: 32px; }
+  .faq h2 { font-size: 22px; }
+  .faq dt { font-weight: 700; margin-top: 14px; }
+  .faq dd { margin: 4px 0 0; color: var(--soft); }
+  code { font-size: 16px; background: var(--line); padding: 1px 6px; border-radius: 5px; }
+</style>
+</head>
+<body>
+<main>
+  <h1><span class="j">Jelly</span><span class="g">Games</span> sur ta R36S</h1>
+  <p class="lead">Jouer aux jeux du serveur Jellyfin sur ta console, en 4 étapes. Compte environ 10 minutes la première fois.</p>
+
+  <div class="need">
+    <h2>Il te faut</h2>
+    <ul>
+      <li>ta console <b>R36S</b> (avec ArkOS, le système livré sur la plupart des R36S) et sa carte mémoire ;</li>
+      <li>un ordinateur avec un lecteur de carte (ou un adaptateur USB) ;</li>
+      <li>le <b>Wi-Fi</b> de la maison. Si ta console n'a pas de Wi-Fi, branche un petit <b>dongle Wi-Fi USB</b> sur sa prise USB ;</li>
+      <!--SANS_SERVEUR-->
+      <li>l'<b>adresse du serveur</b> Jellyfin (on te l'a donnée, par exemple <code>https://jellyfin.exemple.fr</code>) ;</li>
+      <!--FIN-->
+      <li>ton <b>compte Jellyfin</b> (nom et mot de passe), ou ton téléphone déjà connecté à Jellyfin.</li>
+    </ul>
+  </div>
+
+  <div class="step"><div class="num">1</div><div>
+    <h2>Copier JellyGames sur la carte</h2>
+    <ol>
+      <li>Éteins la console et retire sa carte mémoire.</li>
+      <li>Mets la carte dans l'ordinateur. <b>Si Windows propose de « formater » un lecteur, clique sur Annuler</b> : c'est le système de la console, il ne faut pas y toucher.</li>
+      <li>Ouvre le lecteur qui s'appelle <b>EASYROMS</b> (s'il y en a plusieurs, c'est celui qui contient plein de dossiers de consoles : <code>gba</code>, <code>psx</code>, <code>ports</code>…).</li>
+      <li>Dans le dossier de JellyGames que tu as reçu, il y a un dossier <b>ports</b>. Fais-le glisser dans EASYROMS. Si l'ordinateur demande « remplacer » ou « fusionner », réponds <b>oui</b> : rien n'est effacé.</li>
+      <li>Éjecte la carte proprement, remets-la dans la console et rallume-la.</li>
+    </ol>
+  </div></div>
+
+  <div class="step"><div class="num">2</div><div>
+    <h2>Connecter la console au Wi-Fi</h2>
+    <p>Dans la liste des consoles, va sur <b>Options</b>, puis ouvre <b>Wifi</b>. Choisis ta box et tape son mot de passe.</p>
+    <p class="tip">Déjà fait ? Passe à l'étape suivante. Pas de menu Wifi ? Vérifie que le dongle Wi-Fi est bien branché, puis redémarre la console.</p>
+  </div></div>
+
+  <div class="step"><div class="num">3</div><div>
+    <h2>Ouvrir JellyGames et se connecter</h2>
+    <p>Dans la liste des consoles, va sur <b>Ports</b> et lance <b>JellyGames</b>.</p>
+    <!--SANS_SERVEUR-->
+    <p>La première fois, JellyGames demande l'adresse du serveur : appuie sur <span class="k">A</span>, tape l'adresse avec le clavier à l'écran, puis appuie sur <span class="k">START</span>.</p>
+    <!--FIN-->
+    <!--AVEC_SERVEUR-->
+    <p>L'adresse du serveur est déjà réglée : tu arrives directement sur l'écran de connexion.</p>
+    <!--FIN-->
+    <p>Choisis <b>Connexion rapide</b> : un code à 6 chiffres s'affiche.</p>
+    <ol>
+      <li>Sur ton téléphone, ouvre <b>Jellyfin</b> (l'appli ou le site).</li>
+      <li>Touche ta <b>photo de profil</b>, puis <b>Connexion rapide</b>.</li>
+      <li>Tape le code de la console et valide. La console se connecte toute seule.</li>
+    </ol>
+    {{IMG_CODE}}
+    <p class="tip">Pas de téléphone ? Choisis plutôt « Nom d'utilisateur et mot de passe ».</p>
+  </div></div>
+
+  <div class="step"><div class="num">4</div><div>
+    <h2>Jouer</h2>
+    <p>Choisis un jeu avec <span class="k">◀</span> <span class="k">▶</span> (<span class="k">L</span> / <span class="k">R</span> pour changer de console) et appuie sur <span class="k">A</span>, puis sur <b>Jouer</b>.</p>
+    {{IMG_HOME}}
+    <p>Pendant le jeu, garde <span class="k">SELECT</span> + <span class="k">START</span> appuyés <b>1 seconde</b> : le menu s'ouvre. Tu peux y <b>arrêter la partie</b>, ou revenir au menu en laissant la partie en route pour la reprendre plus tard.</p>
+    <p><b>Bonus :</b> quand tu quittes JellyGames la première fois, le menu de la console redémarre et une nouvelle catégorie <b>JellyGames</b> apparaît, avec tous les jeux et leurs images. Tu pourras ensuite lancer un jeu directement depuis là.</p>
+  </div></div>
+
+  <div class="faq">
+    <h2>Si ça coince</h2>
+    <dl>
+      <dt>« Serveur injoignable »</dt>
+      <dd>La console n'est pas sur Internet : refais l'étape 2. Vérifie aussi que l'adresse du serveur est juste (dans JellyGames : bouton <span class="k">START</span> → Réglages → Se déconnecter, puis « Changer de serveur »).</dd>
+      <dt>Je ne vois pas la catégorie JellyGames</dt>
+      <dd>Éteins et rallume la console. Elle apparaît après avoir ouvert et quitté JellyGames une fois (depuis Ports).</dd>
+      <dt>A et B sont inversés</dt>
+      <dd>Dans JellyGames : bouton <span class="k">START</span> → Réglages → « Bouton valider ».</dd>
+      <dt>L'image saccade ou se fige</dt>
+      <dd>Rapproche-toi de la box Wi-Fi. Dans les réglages, baisse le « Débit vidéo » à 2 Mbit/s.</dd>
+      <dt>Rien ne marche</dt>
+      <dd>Envoie à la personne qui t'a donné JellyGames le fichier <code>ports/jellygames/log.txt</code> de la carte mémoire (lecteur EASYROMS) : il explique ce qui s'est passé.</dd>
+    </dl>
+  </div>
+</main>
+</body>
+</html>

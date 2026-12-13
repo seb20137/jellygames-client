@@ -2,32 +2,31 @@ JellyGames pour R36S (ArkOS / dArkOS)
 =====================================
 
 Tes jeux Jellyfin (plugin JellyGames) en streaming sur la console.
+Le tuto illustré pas à pas : « Tuto JellyGames.html », à côté du dossier ports.
 
 Installation
-  Copie JellyGames.sh et le dossier jellygames/ dans le dossier « ports » de la carte SD
-  (ArkOS : partition EASYROMS → ports/), puis redémarre EmulationStation ou la console.
-  « JellyGames » apparaît dans Ports.
+  Glisse le dossier « ports » dans la partition EASYROMS de la carte SD (fusionner : rien n'est
+  effacé), puis lance Ports → JellyGames. Il faut le Wi-Fi (dongle USB si la console n'en a pas)
+  et un serveur Jellyfin avec le plugin JellyGames 1.0.1 ou plus récent.
 
-Il faut le Wi-Fi (dongle USB sur la R36S) et un serveur Jellyfin avec le plugin JellyGames
-1.0.1 ou plus récent (pour le mode 640x360 adapté à l'écran).
-
-Premier lancement
-  1. Adresse du serveur : A pour l'écrire au clavier à l'écran (START pour valider).
-  2. Connexion rapide : un code s'affiche, valide-le dans Jellyfin (ton profil → Connexion rapide),
-     ou nom d'utilisateur + mot de passe.
+Catégorie JellyGames
+  Au premier lancement, JellyGames ajoute sa catégorie à EmulationStation (copie de sauvegarde :
+  es_systems.cfg.avant-jellygames) et y met un raccourci par jeu avec son affiche (dossier
+  jellygames/ à côté de ports/). En quittant, EmulationStation redémarre pour l'afficher ; la
+  liste suit ensuite la bibliothèque du serveur.
 
 Commandes
-  Accueil : ◀ ▶ jeux, L/R (ou ▲ ▼) consoles, A ouvrir, X reprendre la partie en cours,
-            START réglages, B quitter.
-  En jeu  : SELECT + START tenus 1 s = menu (reprendre, reconnecter, statistiques,
-            arrêter la partie, revenir à l'accueil en laissant la partie tourner).
+  Accueil : ◀ ▶ jeux, L/R consoles, A ouvrir, X reprendre la partie en cours, START réglages, B quitter.
+  En jeu  : SELECT + START tenus 1 s = menu (reprendre, reconnecter, statistiques, arrêter la
+            partie, revenir en laissant la partie tourner).
 
 Fichiers
+  jellygames/server.txt         adresse du serveur pré-réglée (facultatif)
   jellygames/conf/config.json   serveur, jeton de connexion, réglages
-  jellygames/conf/cache/        images des jeux déjà réduites
+  jellygames/conf/              bibliothèque et images déjà réduites (démarrage instantané)
   jellygames/log.txt            journal du dernier lancement (à joindre en cas de souci)
 
 Manette non reconnue : le journal affiche « manette sans correspondance SDL » avec son guid ;
 ajoute une ligne SDL pour elle dans jellygames/gamecontrollerdb.txt.
 
-Police : Noto Sans (SIL Open Font License 1.1, voir OFL.txt).
+Police : Noto Sans réduite aux caractères latins (SIL Open Font License 1.1, voir OFL.txt).

@@ -11,7 +11,8 @@ use std::sync::{Arc, Condvar, Mutex};
 pub enum Kind {
     /// Affiche 2:3, recadrée à la taille donnée.
     Poster(u16, u16),
-    /// Fond flou pour l'écran (4:3, petit, flouté : agrandi par SDL).
+    /// Fond flou pour l'écran (4:3, petit, flouté : agrandi par SDL), tiré de l'affiche : les
+    /// fonds du serveur font jusqu'à 3840×1240, trop lourds à décoder pour un flou de 96×72.
     Backdrop,
     /// Logo du jeu, transparence gardée, tient dans la taille donnée.
     Logo(u16, u16),
@@ -25,7 +26,11 @@ pub struct Art {
     queue: Arc<Queue>,
     rx: Receiver<(String, Option<(u32, u32, Vec<u8>)>)>,
     tex: HashMap<String, Option<Tex>>,
+    /// Images reçues depuis le dernier retour de mémoire au système.
+    since_trim: u32,
 }
+
+unsafe extern "C" { fn malloc_trim(pad: usize) -> i32; }
 
 fn cache_dir() -> PathBuf { crate::config::dir().join("cache") }
 
@@ -38,12 +43,12 @@ impl Art {
             let (q, tx, api) = (queue.clone(), tx.clone(), api.clone());
             std::thread::Builder::new().name(format!("images-{i}")).spawn(move || worker(q, tx, api)).unwrap();
         }
-        Art { queue, rx, tex: HashMap::new() }
+        Art { queue, rx, tex: HashMap::new(), since_trim: 0 }
     }
 
     /// Clé + adresse de l'image d'un jeu, ou None s'il n'en a pas.
     fn source(g: &Game, kind: Kind) -> Option<(String, String)> {
-        let (name, alt) = match kind { Kind::Poster(..) => ("poster", Some("cover")), Kind::Backdrop => ("background", Some("poster")), Kind::Logo(..) => ("logo", None) };
+        let (name, alt) = match kind { Kind::Poster(..) => ("poster", Some("cover")), Kind::Backdrop => ("poster", Some("cover")), Kind::Logo(..) => ("logo", None) };
         let pick = |n: &str| g.art.get(n).map(|v| (n.to_string(), format!("/Games/Art/{}/{n}?v={v}", g.id)));
         let (n, url) = pick(name).or_else(|| alt.and_then(pick)).or_else(|| {
             (matches!(kind, Kind::Poster(..)) && g.has_cover).then(|| ("cover".to_string(), format!("/Games/Cover/{}", g.id)))
@@ -73,6 +78,12 @@ impl Art {
         while let Ok((key, img)) = self.rx.try_recv() {
             let t = img.and_then(|(w, h, data)| g.tex_rgba(w, h, &data));
             self.tex.insert(key, t);
+            self.since_trim += 1;
+        }
+        // décodages finis : la mémoire de travail des images retourne au système (1 Go sur la console)
+        if self.since_trim > 0 && self.queue.jobs.lock().map(|q| q.is_empty()).unwrap_or(false) {
+            self.since_trim = 0;
+            unsafe { malloc_trim(0); }
         }
         // garde la mémoire raisonnable (1 Go sur la console)
         if self.tex.len() > 160 {
@@ -105,14 +116,17 @@ fn load(api: &Api, job: &Job) -> Option<(u32, u32, Vec<u8>)> {
     }
     let bytes = api.bytes(&job.url).ok()?;
     let img = image::load_from_memory(&bytes).ok()?;
+    drop(bytes);
+    // une affiche décodée donne aussi le fond flou du jeu (même source) : un seul téléchargement
+    if let Kind::Poster(..) = job.kind {
+        if let Some(base) = job.key.rsplit_once('-').map(|(b, _)| b) {
+            let bg = cache_dir().join(format!("{}-bg.rgba", base.replace(['/', '\\', ':'], "_")));
+            if !bg.exists() { save(&bg, 96, 72, &backdrop(&img)); }
+        }
+    }
     let out = match job.kind {
         Kind::Poster(w, h) => fill(&img, w as u32, h as u32),
-        Kind::Backdrop => {
-            let mut b = fill(&img, 96, 72);
-            blur(&mut b, 96, 72, 3);
-            blur(&mut b, 96, 72, 3);
-            b
-        }
+        Kind::Backdrop => backdrop(&img),
         Kind::Logo(w, h) => image::imageops::thumbnail(&img.to_rgba8(), {
             let s = (w as f32 / img.width() as f32).min(h as f32 / img.height() as f32).min(1.0);
             ((img.width() as f32 * s) as u32).max(1)
@@ -123,12 +137,23 @@ fn load(api: &Api, job: &Job) -> Option<(u32, u32, Vec<u8>)> {
     };
     let (w, h) = out.dimensions();
     let data = out.into_raw();
+    save(&path, w, h, &data);
+    Some((w, h, data))
+}
+
+fn save(path: &std::path::Path, w: u32, h: u32, data: &[u8]) {
     let mut file = Vec::with_capacity(8 + data.len());
     file.extend_from_slice(&w.to_le_bytes());
     file.extend_from_slice(&h.to_le_bytes());
-    file.extend_from_slice(&data);
-    let _ = std::fs::write(&path, file);
-    Some((w, h, data))
+    file.extend_from_slice(data);
+    let _ = std::fs::write(path, file);
+}
+
+fn backdrop(img: &image::DynamicImage) -> image::RgbaImage {
+    let mut b = fill(img, 96, 72);
+    blur(&mut b, 96, 72, 3);
+    blur(&mut b, 96, 72, 3);
+    b
 }
 
 /// Remplit w×h en recadrant au centre.

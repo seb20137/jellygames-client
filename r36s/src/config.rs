@@ -67,6 +67,10 @@ impl Config {
             c.device_id = format!("jg-r36s-{}", b.iter().map(|x| format!("{x:02x}")).collect::<String>());
             c.save();
         }
+        // serveur pré-réglé dans le paquet (server.txt, lu par le lanceur)
+        if c.server.is_empty() {
+            if let Ok(s) = std::env::var("JG_DEFAULT_SERVER") { c.server = s.trim().trim_end_matches('/').to_string(); }
+        }
         c
     }
 

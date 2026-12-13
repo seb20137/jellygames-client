@@ -48,7 +48,7 @@ idle, ~40 MB after browsing 41 games.
 2. Drag its `ports` folder into the SD card's ROMs partition (ArkOS: `EASYROMS`).
 3. Start *Ports* → **JellyGames**. Wi-Fi is needed (a USB dongle if the console has none).
 
-The zip holds **`Tuto JellyGames.html`**, an illustrated step-by-step guide (French) for
+The package is a folder « JellyGames pour R36S » (and its zip): `1 - Lis-moi d'abord (tuto).pdf`, an illustrated step-by-step guide (French) for
 non-technical people. For a friend, `tools/package.sh --server https://your-server` makes a zip
 with the server address already set (`ports/jellygames/server.txt`): they only approve a Quick
 Connect code. That zip contains your address: hand it over, don't publish it.

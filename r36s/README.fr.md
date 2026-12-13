@@ -48,7 +48,7 @@ sur PC (rendu logiciel) : ~22 Mo de mémoire propre au repos, ~40 Mo en parcoura
 2. Glisse son dossier `ports` dans la partition des ROMs de la carte SD (ArkOS : `EASYROMS`).
 3. Lance *Ports* → **JellyGames**. Il faut le Wi-Fi (dongle USB si la console n'en a pas).
 
-Le zip contient **`Tuto JellyGames.html`**, un tuto illustré pour quelqu'un qui n'y connaît rien.
+Le paquet est un dossier « JellyGames pour R36S » (et son zip) : `1 - Lis-moi d'abord (tuto).pdf`, un tuto illustré pour quelqu'un qui n'y connaît rien, et `2 - À copier sur la carte/ports`.
 Pour un proche, `tools/package.sh --server https://ton-serveur` prépare un zip où l'adresse du
 serveur est déjà réglée (`ports/jellygames/server.txt`) : il n'a plus qu'à valider un code de
 Connexion rapide. Ce zip-là contient ton adresse : donne-le, ne le publie pas.

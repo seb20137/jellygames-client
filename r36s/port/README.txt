@@ -2,7 +2,7 @@ JellyGames pour R36S (ArkOS / dArkOS)
 =====================================
 
 Tes jeux Jellyfin (plugin JellyGames) en streaming sur la console.
-Le tuto illustré pas à pas : « Tuto JellyGames.html », à côté du dossier ports.
+Le tuto illustré pas à pas : « 1 - Lis-moi d'abord (tuto).pdf », à côté de ce dossier.
 
 Installation
   Glisse le dossier « ports » dans la partition EASYROMS de la carte SD (fusionner : rien n'est

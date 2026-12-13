@@ -28,7 +28,7 @@ pub struct Game {
 }
 
 impl Game {
-    /// Console affichée (les recomps PC n'en ont pas).
+    /// Console affichée, comme dans Jellyfin : platform, sinon system, sinon « PC ».
     pub fn console(&self) -> &str { if self.system.is_empty() { "PC" } else { &self.system } }
 
     pub fn meta(&self) -> String {
@@ -138,13 +138,16 @@ impl Api {
             .map(|g| Game {
                 id: s(g, "id"),
                 name: s(g, "name"),
-                system: s(g, "system"),
+                // la catégorie de Jellyfin : platform (ex. « Nintendo 64 » pour une recomp), sinon system
+                system: Some(s(g, "platform")).filter(|x| !x.is_empty()).unwrap_or_else(|| s(g, "system")),
                 description: s(g, "description"),
                 year: s(g, "year"),
                 genre: s(g, "genre"),
                 has_cover: g["hasCover"].as_bool().unwrap_or(false),
                 art: g["art"].as_object().map(|o| o.iter().filter_map(|(k, v)| v.as_u64().map(|n| (k.clone(), n))).collect()).unwrap_or_default(),
             }).collect()).unwrap_or_default();
+        let mut games: Vec<Game> = games;
+        games.sort_by_cached_key(|g| g.name.to_lowercase());
         let session = if v["session"].is_object() { Some(v["session"].clone()) } else { None };
         Ok((games, session))
     }
